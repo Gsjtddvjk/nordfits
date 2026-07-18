@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="format-detection" content="telephone=no" />
 <title>NORD FITS — ستريت وير جزائري</title>
-<link rel="icon" href="logo-white.png" />
-<link rel="preload" href="loader-please-wait.png" as="image" />
+<link rel="icon" href="logo.svg" />
+<link rel="preload" href="loader.mp4" as="video" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -24,10 +24,9 @@ body{background:#f8f8fa;color:#111;font-family:'Cairo',sans-serif;-webkit-font-s
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 img{max-width:100%;display:block;image-rendering:-webkit-optimize-contrast;image-rendering:high-quality}
 button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
-.page-loader{position:fixed;inset:0;z-index:999;background:#f8f8fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transition:opacity .4s}
+.page-loader{position:fixed;inset:0;z-index:999;background:#f8f8fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transition:opacity .6s cubic-bezier(.4,0,.2,1)}
 .page-loader.hidden{opacity:0;pointer-events:none}
-.loader-img{width:min(320px,70vw);height:auto;animation:loaderFloat 3s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(0,0,0,.08))}
-@keyframes loaderFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.loader-video{width:min(320px,70vw);height:auto;border-radius:16px}
 .loader-text{color:rgba(0,0,0,.35);font-size:13px;font-weight:500;letter-spacing:.1em;margin-top:16px;font-family:'JetBrains Mono',monospace}
 
 /* BG */
@@ -325,6 +324,51 @@ footer li:hover{color:#111;transform:translateX(4px)}
   .ig-float-btn{width:38px;height:38px;bottom:58px;right:10px}
 }
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.2)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.85);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}
+
+/* CURSOR SPARKLE */
+.sparkle{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:screen;animation:sparkleFade .6s ease-out forwards}
+@keyframes sparkleFade{0%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+
+/* MAGNETIC BUTTON */
+.hero-cta,.pill{position:relative;overflow:visible}
+.hero-cta::after,.pill::after{content:'';position:absolute;inset:-4px;border-radius:inherit;background:linear-gradient(135deg,rgba(26,26,46,.08),rgba(180,170,210,.08));opacity:0;transition:opacity .4s;pointer-events:none}
+.hero-cta:hover::after,.pill:hover::after{opacity:1}
+
+/* TEXT SHIMMER */
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+.shimmer-text{background:linear-gradient(90deg,#111 0%,#111 40%,rgba(26,26,46,.3) 50%,#111 60%,#111 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+
+/* TILT CARD */
+.tilt-card{transition:transform .15s ease-out;transform-style:preserve-3d;perspective:1000px}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.015;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* COUNTER ANIMATION */
+.count-up{transition:all .6s cubic-bezier(.4,0,.2,1)}
+
+/* GLOW ON SCROLL */
+.glow-section{position:relative}
+.glow-section::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(180,170,210,.08),transparent 60%);border-radius:50%;filter:blur(60px);pointer-events:none;opacity:0;transition:opacity 1s}
+.glow-section.visible::before{opacity:1}
+
+/* FLOATING BADGE GLOW */
+@keyframes floatShadow{0%,100%{box-shadow:0 10px 40px rgba(0,0,0,.04)}50%{box-shadow:0 20px 60px rgba(0,0,0,.08)}}
+.stat{animation:floatShadow 4s ease-in-out infinite}
+.stat:nth-child(2){animation-delay:-1s}
+.stat:nth-child(3){animation-delay:-2s}
+.stat:nth-child(4){animation-delay:-3s}
 </style>
 </head>
 <body>
@@ -334,7 +378,7 @@ footer li:hover{color:#111;transform:translateX(4px)}
 
 <!-- LOADING SCREEN -->
 <div class="page-loader" id="pageLoader">
-  <img class="loader-img" src="loader-please-wait.png" alt="Loading..." />
+  <video class="loader-video" src="loader.mp4" autoplay muted loop playsinline></video>
   <div class="loader-text">NORD FITS</div>
 </div>
 
@@ -377,16 +421,16 @@ footer li:hover{color:#111;transform:translateX(4px)}
 
 <!-- FIND YOUR STYLE -->
 <section class="find-style">
-  <div class="pre">— مجموعتنا المختارة</div>
-  <h2>اختار<br><em style="font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,#111,#888);-webkit-background-clip:text;background-clip:text;color:transparent;">style</em></h2>
-  <div class="ar">كل واحد عندو ستايلو</div>
-  <div class="sub">ستريت وير مختار بعناية — الجزائر</div>
+  <div class="pre reveal stagger-1">— مجموعتنا المختارة</div>
+  <h2 class="reveal stagger-2">اختار<br><em style="font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,#111,#888);-webkit-background-clip:text;background-clip:text;color:transparent;">style</em></h2>
+  <div class="ar reveal stagger-3">كل واحد عندو ستايلو</div>
+  <div class="sub reveal stagger-4">ستريت وير مختار بعناية — الجزائر</div>
 </section>
 
 <!-- CATEGORIES -->
 <section class="cats-section">
   <div class="cats" style="grid-template-columns:1fr;max-width:480px;margin:0 auto">
-    <article class="cat" onclick="location.href='collection.html'" style="cursor:pointer">
+    <article class="cat reveal-scale tilt-card" onclick="location.href='collection.html'" style="cursor:pointer">
       <div class="cat-img"><img src="cat-streetwear.png" alt="Streetwear" /></div>
       <div class="cat-body" style="text-align:center">
         <div class="cat-title" style="justify-content:center"><h3>ستريت وير</h3></div>
@@ -398,7 +442,7 @@ footer li:hover{color:#111;transform:translateX(4px)}
 </section>
 
 <!-- DROP CARD -->
-<section class="drop-card">
+<section class="drop-card reveal-scale glow-section">
   <div class="live-badge"><span class="pulse"></span> Limited Edition</div>
   <h2>المجموعة الجديدة</h2>
   <div class="hero-flag">🇩🇿</div>
@@ -410,17 +454,17 @@ footer li:hover{color:#111;transform:translateX(4px)}
 </section>
 
 <!-- FEATURE -->
-<section class="feature" id="about">
-  <div class="feature-img"><img src="mascot.png" alt="NORD FITS mascot" /></div>
-  <div class="feature-card">
+<section class="feature glow-section" id="about">
+  <div class="feature-img reveal-left"><img src="mascot.png" alt="NORD FITS mascot" /></div>
+  <div class="feature-card reveal-right">
     <div class="label">— شكونا</div>
     <h2>صُنع لل <em>شارع</em></h2>
     <p>براند ستريت وير جزائري — مبني على ذوق الشارع وتفاصيل دقيقة وقطع ما تلقاهمش فبلاصت خرا.</p>
     <ul class="feature-list">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>قطع محدودة ومرقّمة فقط</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>خامات بريميوم وصناعة يدوية</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>توصيل لكل ولايات الجزائر</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>إمكانية الإرجاع خلال 7 أيام</li>
+      <li class="reveal stagger-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>قطع محدودة ومرقّمة فقط</li>
+      <li class="reveal stagger-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>خامات بريميوم وصناعة يدوية</li>
+      <li class="reveal stagger-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>توصيل لكل ولايات الجزائر</li>
+      <li class="reveal stagger-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>إمكانية الإرجاع خلال 7 أيام</li>
     </ul>
     <a href="#collection" class="pill primary">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -431,10 +475,10 @@ footer li:hover{color:#111;transform:translateX(4px)}
 
 <!-- STATS -->
 <div class="stats">
-  <div class="stat"><div class="v">99</div><div class="l">قطعة لكل دروب</div></div>
-  <div class="stat"><div class="v">+12K</div><div class="l">عميل و플وس</div></div>
-  <div class="stat"><div class="v">69</div><div class="l">ولاية</div></div>
-  <div class="stat"><div class="v">4.9</div><div class="l">تقييم</div></div>
+  <div class="stat reveal stagger-1"><div class="v count-up" data-target="99">0</div><div class="l">قطعة لكل دروب</div></div>
+  <div class="stat reveal stagger-2"><div class="v count-up" data-target="12" data-suffix="K+">0</div><div class="l">عميل و플وس</div></div>
+  <div class="stat reveal stagger-3"><div class="v count-up" data-target="69">0</div><div class="l">ولاية</div></div>
+  <div class="stat reveal stagger-4"><div class="v count-up" data-target="4.9" data-decimal="true">0</div><div class="l">تقييم</div></div>
 </div>
 
 <!-- MODAL -->
@@ -568,7 +612,13 @@ document.getElementById('modalBuy').addEventListener('click',function(){
 });
 
 /* DB */
-function hideLoader(){var l=document.getElementById('pageLoader');if(l){l.classList.add('hidden');setTimeout(function(){l.style.display='none'},500)}}
+function hideLoader(){
+  var l=document.getElementById('pageLoader');if(!l)return;
+  var v=l.querySelector('video');
+  function fadeOut(){l.classList.add('hidden');setTimeout(function(){l.style.display='none'},700)}
+  if(v){v.currentTime=0;v.play().catch(function(){});v.onended=function(){setTimeout(fadeOut,300)};setTimeout(fadeOut,6000)}
+  else fadeOut();
+}
 async function initStore(){
   setDB('loading');
   try{
@@ -596,6 +646,88 @@ initStore();
   function draw(){ctx.clearRect(0,0,w,h);stars.forEach(function(s){s.a+=s.da;if(s.a>1)s.a=1;if(s.a<.2)s.a=.2;s.x+=s.vx;s.y+=s.vy;if(s.x<0)s.x=w;if(s.x>w)s.x=0;if(s.y<0)s.y=h;if(s.y>h)s.y=0;ctx.globalAlpha=s.a;ctx.fillStyle='#999';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}
   window.addEventListener('resize',function(){resize();init()});resize();init();draw();
 })();
+
+/* SCROLL REVEAL */
+(function(){
+  var reveals=document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.glow-section');
+  if(!reveals.length)return;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(function(el){obs.observe(el)});
+})();
+
+/* COUNTER ANIMATION */
+(function(){
+  var counters=document.querySelectorAll('.count-up');
+  if(!counters.length)return;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target,target=parseFloat(el.dataset.target),suffix=el.dataset.suffix||'',isDecimal=el.dataset.decimal==='true';
+      var start=0,duration=1800,startTime=null;
+      function step(ts){
+        if(!startTime)startTime=ts;
+        var progress=Math.min((ts-startTime)/duration,1);
+        var eased=1-Math.pow(1-progress,3);
+        var current=eased*target;
+        el.textContent=(isDecimal?current.toFixed(1):Math.floor(current))+(progress>=1?suffix:'');
+        if(progress<1)requestAnimationFrame(step);
+        else el.textContent=(isDecimal?target.toFixed(1):target)+suffix;
+      }
+      requestAnimationFrame(step);
+      obs.unobserve(el);
+    });
+  },{threshold:0.5});
+  counters.forEach(function(el){obs.observe(el)});
+})();
+
+/* CURSOR SPARKLE */
+(function(){
+  if(window.innerWidth<=768)return;
+  var last=0;
+  document.addEventListener('mousemove',function(e){
+    var now=Date.now();if(now-last<50)return;last=now;
+    var s=document.createElement('div');s.className='sparkle';
+    s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+    s.style.background='hsl('+Math.random()*60+220+',60%,'+(50+Math.random()*20)+'%)';
+    s.style.width=s.style.height=(2+Math.random()*5)+'px';
+    document.body.appendChild(s);
+    setTimeout(function(){s.remove()},600);
+  });
+})();
+
+/* TILT CARDS */
+(function(){
+  if(window.innerWidth<=768)return;
+  document.querySelectorAll('.tilt-card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      var rx=(y-r.height/2)/r.height*-8,ry=(x-r.width/2)/r.width*8;
+      card.style.transform='perspective(800px) rotateX('+rx+'deg) rotateY('+ry+'deg) scale(1.02)';
+    });
+    card.addEventListener('mouseleave',function(){card.style.transform=''});
+  });
+})();
+
+/* HERO PARALLAX */
+(function(){
+  var hero=document.querySelector('.hero');if(!hero)return;
+  var mascot=hero.querySelector('.mascot-img'),flag=hero.querySelector('.hero-flag');
+  window.addEventListener('scroll',function(){
+    var s=window.scrollY;
+    if(mascot)mascot.style.transform='translateY('+(s*0.15)+'px)';
+    if(flag)flag.style.transform='translateY('+(s*0.08)+'px) rotate('+(Math.sin(s*0.005)*5)+'deg)';
+  },{passive:true});
+})();
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
 </script>
 </body>
 </html>

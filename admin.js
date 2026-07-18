@@ -125,7 +125,7 @@ function stripImages(items) {
 }
 async function fetchAllFromSupabase() {
   var results = await Promise.all([
-    sbFetch('products', '?select=id,name,category,price,old_price,color,sizes,image,badge,description,stock,active,created_at&order=created_at.desc'),
+    sbFetch('products', '?select=id,name,category,subcategory,price,old_price,color,sizes,image,badge,description,video,material,care,origin,style_code,stock,active,created_at&order=created_at.desc'),
     sbFetch('categories', '?select=id,name,description,sort_order,active&order=sort_order.asc'),
     sbFetch('orders', '?select=id,customer,phone,wilaya,commune,delivery,note,items,total,status,created_at&order=created_at.desc')
   ]);
@@ -313,6 +313,7 @@ function initProductForm() {
     var product = {
       name: document.getElementById('pName').value,
       category: document.getElementById('pCategory').value,
+      subcategory: document.getElementById('pSubcategory').value || null,
       price: parseInt(document.getElementById('pPrice').value),
       old_price: document.getElementById('pOldPrice').value ? parseInt(document.getElementById('pOldPrice').value) : null,
       color: document.getElementById('pColor').value || null,
@@ -321,6 +322,11 @@ function initProductForm() {
       description: document.getElementById('pDescription').value || '',
       image: images[0] || null,
       images: images,
+      video: document.getElementById('pVideo').value || null,
+      material: document.getElementById('pMaterial').value || null,
+      care: document.getElementById('pCare').value || null,
+      origin: document.getElementById('pOrigin').value || null,
+      style_code: document.getElementById('pStyleCode').value || null,
       stock: parseInt(document.getElementById('pStock').value) || 5,
       active: document.getElementById('pActive').checked
     };
@@ -352,6 +358,12 @@ async function editProduct(id) {
   document.getElementById('editDescription').value = p.description || '';
   document.getElementById('editStock').value = p.stock || 0;
   document.getElementById('editActive').checked = p.active;
+  document.getElementById('editVideo').value = p.video || '';
+  document.getElementById('editMaterial').value = p.material || '';
+  document.getElementById('editCare').value = p.care || '';
+  document.getElementById('editOrigin').value = p.origin || '';
+  document.getElementById('editStyleCode').value = p.style_code || '';
+  document.getElementById('editSubcategory').value = p.subcategory || '';
   var currentImgs = document.getElementById('editImagesCurrent');
   var allImgs = p.images || (p.image ? [p.image] : []);
   currentImgs.innerHTML = allImgs.length ? '<div style="display:flex;gap:8px;margin-bottom:12px">' + allImgs.map(function(img) {
@@ -385,6 +397,7 @@ function initEditForm() {
     var updates = {
       name: document.getElementById('editName').value,
       category: document.getElementById('editCategory').value,
+      subcategory: document.getElementById('editSubcategory').value || null,
       price: parseInt(document.getElementById('editPrice').value),
       old_price: document.getElementById('editOldPrice').value ? parseInt(document.getElementById('editOldPrice').value) : null,
       color: document.getElementById('editColor').value || null,
@@ -393,6 +406,11 @@ function initEditForm() {
       description: document.getElementById('editDescription').value || '',
       image: images[0] || null,
       images: images,
+      video: document.getElementById('editVideo').value || null,
+      material: document.getElementById('editMaterial').value || null,
+      care: document.getElementById('editCare').value || null,
+      origin: document.getElementById('editOrigin').value || null,
+      style_code: document.getElementById('editStyleCode').value || null,
       stock: parseInt(document.getElementById('editStock').value) || 0,
       active: document.getElementById('editActive').checked
     };

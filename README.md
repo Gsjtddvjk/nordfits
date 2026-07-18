@@ -186,7 +186,7 @@ FIX_SETTINGS.sql     -- إنشاء جدول settings فقط
 ### الخطوات
 1. ارفع الكود على GitHub
 2. اربط GitHub بـ Vercel
-3. اختر المجلد الجذر (`urdrip2`)
+3. اختر المجلد الجذر (`nordfits`)
 4. Build Command: `Leave empty` (ملف statik)
 5. Output Directory: `.`
 6. Deploy

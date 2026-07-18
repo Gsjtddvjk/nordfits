@@ -1,11 +1,11 @@
 {
-  "name": "URDRIP DZ",
-  "short_name": "URDRIP",
+  "name": "NORD FITS",
+  "short_name": "NORD FITS",
   "description": "Premium Streetwear — Algeria",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050510",
-  "theme_color": "#050510",
+  "background_color": "#f8f8fa",
+  "theme_color": "#f8f8fa",
   "orientation": "portrait",
   "icons": [
     {
