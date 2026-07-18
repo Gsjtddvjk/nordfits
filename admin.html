@@ -183,8 +183,19 @@
 
         <!-- VIDEO -->
         <div class="form-group full-width">
-          <label>فيديو المنتج (اختياري — رابط MP4 من Cloudinary)</label>
-          <input type="url" id="pVideo" placeholder="https://res.cloudinary.com/.../video/upload/...">
+          <label>فيديو المنتج (اختياري — من الهاتف مباشرة)</label>
+          <div class="image-upload" id="videoUpload">
+            <input type="file" id="pVideoFile" accept="video/*" hidden>
+            <div class="upload-placeholder" id="videoPlaceholder">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <p>اضغط لاختيار فيديو من الهاتف</p>
+            </div>
+            <div class="upload-preview" id="videoPreview" style="display:none">
+              <video id="previewVideo" src="" controls style="width:100%;max-height:200px;border-radius:12px;object-fit:cover"></video>
+              <button type="button" class="remove-img" data-input="pVideoFile" data-preview="videoPreview" data-placeholder="videoPlaceholder">&times;</button>
+            </div>
+          </div>
+          <input type="hidden" id="pVideo">
         </div>
 
         <div class="form-group full-width"><label class="checkbox-label"><input type="checkbox" id="pActive" checked><span>منتج نشط</span></label></div>
@@ -246,8 +257,19 @@
 
         <!-- VIDEO EDIT -->
         <div class="form-group full-width">
-          <label>فيديو المنتج (رابط MP4 من Cloudinary)</label>
-          <input type="url" id="editVideo" placeholder="https://res.cloudinary.com/.../video/upload/...">
+          <label>فيديو المنتج</label>
+          <div class="image-upload" id="editVideoUpload">
+            <input type="file" id="editVideoFile" accept="video/*" hidden>
+            <div class="upload-placeholder" id="editVideoPlaceholder">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <p>تغيير الفيديو</p>
+            </div>
+            <div class="upload-preview" id="editVideoPreview" style="display:none">
+              <video id="editPreviewVideo" src="" controls style="width:100%;max-height:200px;border-radius:12px;object-fit:cover"></video>
+              <button type="button" class="remove-img" data-input="editVideoFile" data-preview="editVideoPreview" data-placeholder="editVideoPlaceholder">&times;</button>
+            </div>
+          </div>
+          <input type="hidden" id="editVideo">
         </div>
 
         <div class="form-group full-width"><label class="checkbox-label"><input type="checkbox" id="editActive" checked><span>منتج نشط</span></label></div>

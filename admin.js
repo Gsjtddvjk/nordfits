@@ -3,15 +3,18 @@
 
 var CLOUDINARY_CLOUD = 'tkqa2zxz';
 var CLOUDINARY_URL = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD + '/image/upload';
+var CLOUDINARY_VIDEO_URL = 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD + '/video/upload';
 var CLOUDINARY_PRESET = 'nordfits';
 
 async function uploadToCloudinary(file) {
+  var isVideo = file.type && file.type.startsWith('video/');
   var fd = new FormData();
   fd.append('file', file);
   fd.append('upload_preset', CLOUDINARY_PRESET);
   fd.append('folder', 'nordfits');
   try {
-    var r = await fetch(CLOUDINARY_URL, { method: 'POST', body: fd });
+    var url = isVideo ? CLOUDINARY_VIDEO_URL : CLOUDINARY_URL;
+    var r = await fetch(url, { method: 'POST', body: fd });
     var d = await r.json();
     if (d.secure_url) return d.secure_url;
     console.error('Cloudinary error:', d);
@@ -258,17 +261,56 @@ function initAllImageUploads() {
   initImageUpload('editImageUpload2', 'editImage2', 'editPreview2', 'editPlaceholder2');
   initImageUpload('editImageUpload3', 'editImage3', 'editPreview3', 'editPlaceholder3');
   initImageUpload('catImageUpload', 'catImage', 'catPreview', 'catPlaceholder');
+  initVideoUpload('videoUpload', 'pVideoFile', 'videoPreview', 'videoPlaceholder');
+  initVideoUpload('editVideoUpload', 'editVideoFile', 'editVideoPreview', 'editVideoPlaceholder');
   document.querySelectorAll('.remove-img').forEach(function(btn) {
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
       var inputId = btn.dataset.input;
       var previewId = btn.dataset.preview;
       var placeholderId = btn.dataset.placeholder;
-      document.getElementById(inputId).value = '';
-      document.getElementById(previewId).style.display = 'none';
-      document.getElementById(placeholderId).style.display = '';
+      var inp = document.getElementById(inputId);
+      if (inp) inp.value = '';
+      var pv = document.getElementById(previewId);
+      var ph = document.getElementById(placeholderId);
+      if (pv) pv.style.display = 'none';
+      if (ph) ph.style.display = '';
+      var vid = pv ? pv.querySelector('video') : null;
+      if (vid) vid.src = '';
+      var hiddenInput = inputId === 'pVideoFile' ? document.getElementById('pVideo') : inputId === 'editVideoFile' ? document.getElementById('editVideo') : null;
+      if (hiddenInput) hiddenInput.value = '';
     });
   });
+}
+
+function initVideoUpload(areaId, fileId, previewId, placeholderId) {
+  var area = document.getElementById(areaId);
+  var fileInput = document.getElementById(fileId);
+  var preview = document.getElementById(previewId);
+  var placeholder = document.getElementById(placeholderId);
+  if (!area || !fileInput) return;
+  area.addEventListener('click', function() { fileInput.click(); });
+  area.addEventListener('dragover', function(e) { e.preventDefault(); area.style.borderColor = 'var(--a)'; });
+  area.addEventListener('dragleave', function() { area.style.borderColor = ''; });
+  area.addEventListener('drop', function(e) { e.preventDefault(); area.style.borderColor = ''; if (e.dataTransfer.files[0]) doVideoUpload(e.dataTransfer.files[0]); });
+  fileInput.addEventListener('change', function() { if (fileInput.files[0]) doVideoUpload(fileInput.files[0]); });
+  async function doVideoUpload(file) {
+    if (!file.type.startsWith('video/')) { alert('الملف لازم يكون فيديو'); return; }
+    uploadingCount++;
+    area.style.opacity = '0.5';
+    var url = await uploadToCloudinary(file);
+    uploadingCount--;
+    area.style.opacity = '1';
+    if (url) {
+      var vidEl = preview.querySelector('video');
+      if (vidEl) vidEl.src = url;
+      placeholder.style.display = 'none'; preview.style.display = 'block';
+      var hiddenInput = fileId === 'pVideoFile' ? document.getElementById('pVideo') : document.getElementById('editVideo');
+      if (hiddenInput) hiddenInput.value = url;
+    } else {
+      alert('فشل رفع الفيديو. تأكد من الاتصال بالإنترنت.');
+    }
+  }
 }
 
 function getImagesArray() {
@@ -364,6 +406,19 @@ async function editProduct(id) {
   document.getElementById('editOrigin').value = p.origin || '';
   document.getElementById('editStyleCode').value = p.style_code || '';
   document.getElementById('editSubcategory').value = p.subcategory || '';
+  if (p.video) {
+    var vid = document.getElementById('editPreviewVideo');
+    if (vid) vid.src = p.video;
+    var ph = document.getElementById('editVideoPlaceholder');
+    var pv = document.getElementById('editVideoPreview');
+    if (ph) ph.style.display = 'none';
+    if (pv) pv.style.display = 'block';
+  } else {
+    var ph2 = document.getElementById('editVideoPlaceholder');
+    var pv2 = document.getElementById('editVideoPreview');
+    if (ph2) ph2.style.display = '';
+    if (pv2) pv2.style.display = 'none';
+  }
   var currentImgs = document.getElementById('editImagesCurrent');
   var allImgs = p.images || (p.image ? [p.image] : []);
   currentImgs.innerHTML = allImgs.length ? '<div style="display:flex;gap:8px;margin-bottom:12px">' + allImgs.map(function(img) {
